@@ -4,7 +4,7 @@ function _orderCancelled(key){ return !!(D.orderStatus && D.orderStatus[key] && 
 
 function renderOrders(){
   const sel=document.getElementById('orders-month-sel');
-  sel.innerHTML=MONTHS.map((mo,i)=>`<button class="month-btn ${i===selMonth?'active':''}" onclick="selectMonth(${i})">${mo}</button>`).join('');
+  sel.innerHTML=yearStepperHtml(selYear,'adminYearStep')+MONTHS.map((mo,i)=>`<button class="month-btn ${i===selMonth?'active':''}" onclick="selectMonth(${i})">${mo}</button>`).join('');
   const y=selYear,m=selMonth;
   const mo=getMonthOrders(y,m);
   const bdays=getBakingDays(y,m);
@@ -44,13 +44,13 @@ function renderOrders(){
 
 // ===== EXPORT =====
 function initExportView(){
-  const months = MONTHS.map((mo,i)=>`<button class="month-btn ${i===selMonth?'active':''}" onclick="selectExportMonth(this,${i})">${mo}</button>`).join('');
+  const months = yearStepperHtml(selYear,'adminYearStep') + MONTHS.map((mo,i)=>`<button class="month-btn ${i===selMonth?'active':''}" onclick="selectExportMonth(this,${i})">${mo}</button>`).join('');
   ['export-baking-month-sel','export-orders-month-sel','export-report-month-sel'].forEach(id=>{
     const el=document.getElementById(id); if(el) el.innerHTML=months;
   });
 }
 function selectExportMonth(btn, m){
-  btn.closest('.month-row').querySelectorAll('.month-btn').forEach(b=>b.classList.remove('active'));
+  btn.closest('.month-row').querySelectorAll('.month-btn:not(.yr-step .month-btn)').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   btn.closest('.month-row')._selMonth = m;
 }

@@ -275,7 +275,7 @@ function _monthHasPending(year, month){
 
 function renderBaking(){
   const sel=document.getElementById('baking-month-sel');
-  sel.innerHTML=MONTHS.map(function(mo,i){
+  sel.innerHTML=yearStepperHtml(selYear,'adminYearStep')+MONTHS.map(function(mo,i){
     const dot = _monthHasPending(selYear, i) ? ' <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab308;vertical-align:middle" title="Jóváhagyásra váró rendelés"></span>' : '';
     return '<button class="month-btn ' + (i===selMonth?'active':'') + '" onclick="selectMonth(' + i + ')">' + mo + dot + '</button>';
   }).join('');
@@ -422,7 +422,7 @@ function toggleBakingDay(el){
 // ===== BAKING CALENDAR =====
 function renderBpMonths(){
   const el=document.getElementById('bp-month-sel'); if(!el) return;
-  el.innerHTML=MONTHS.map((mo,i)=>`<button class="month-btn ${i===catalogMonth?'active':''}" onclick="bpSelectMonth(${i})">${mo}</button>`).join('');
+  el.innerHTML=yearStepperHtml(selYear,'adminYearStep')+MONTHS.map((mo,i)=>`<button class="month-btn ${i===catalogMonth?'active':''}" onclick="bpSelectMonth(${i})">${mo}</button>`).join('');
 }
 function bpSelectMonth(m){ catalogMonth=m; renderBpMonths(); bpTab(_bpTab); }
 

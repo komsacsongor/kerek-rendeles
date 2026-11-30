@@ -183,9 +183,14 @@ function getTotalQty(orders){ let q=0; Object.values(orders).forEach(day=>Object
 
 function buildTopbarMonths(){
   const el=document.getElementById('topbar-month');
-  el.innerHTML = MONTHS.map((mo,i)=>`<button class="month-btn ${i===selMonth?'active':''}" data-month="${i}" onclick="selectMonth(${i})">${mo}</button>`).join(''); updateMonthBadges();
+  el.innerHTML = yearStepperHtml(selYear,'adminYearStep') + MONTHS.map((mo,i)=>`<button class="month-btn ${i===selMonth?'active':''}" data-month="${i}" onclick="selectMonth(${i})">${mo}</button>`).join('')
+    + (selMonth===11 ? `<button class="month-btn" style="border-color:var(--gold);color:var(--gold-dark,#B78029)" onclick="adminNextJanuary()">Jan ${selYear+1} →</button>` : ''); updateMonthBadges();
 }
 function selectMonth(m){ selMonth=m; buildTopbarMonths(); RENDERS[currentView]?.(); }
+// v2.56.8: közös év minden admin nézetben (eddig fixen az aktuális év — a következő év nem volt elérhető)
+function adminYearStep(d){ selYear += d; buildTopbarMonths(); RENDERS[currentView]?.(); }
+function adminNextJanuary(){ selYear += 1; selMonth = 0; buildTopbarMonths(); RENDERS[currentView]?.(); }
+if(typeof window!=='undefined') Object.assign(window, { adminYearStep, adminNextJanuary });
 
 // ===== DASHBOARD =====
 function renderDashboard(){

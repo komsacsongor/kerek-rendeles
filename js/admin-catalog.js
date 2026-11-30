@@ -19,7 +19,7 @@ function renderCatalog(){
   const y=selYear, m=catalogMonth;
   // Hónap selector feltöltése
   const catMonSel = document.getElementById('catalog-month-sel');
-  if(catMonSel) catMonSel.innerHTML = MONTHS.map((mo,i)=>
+  if(catMonSel) catMonSel.innerHTML = yearStepperHtml(selYear,'adminYearStep') + MONTHS.map((mo,i)=>
     `<button class="month-btn ${i===catalogMonth?'active':''}" onclick="selectCatalogMonth(${i})">${mo}</button>`
   ).join('');
   // Category filter
