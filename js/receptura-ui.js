@@ -312,7 +312,14 @@ function renderCostPreview() {
 
 // ===== MODAL UTILS =====
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+// v2.56.7: az ablakon kívüli kattintás NEM zár be (félig kitöltött űrlap ne vesszen el) — csak a ✕ / Mégse / Mentés;
+// kivétel a csak megtekintő előnézet. Kívülre kattintásnál az ablak egy pillanatra megrezzen (jelzés).
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{
+  if(e.target!==m) return;
+  if(m.id==='vevo-preview-modal'){ closeModal(m.id); return; }
+  const box=m.querySelector('.modal'); if(!box || !box.animate) return;
+  box.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:220});
+}));
 
 // ===== TOAST =====
 function toast(msg, isError=false) {

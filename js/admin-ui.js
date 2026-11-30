@@ -326,7 +326,14 @@ function closeModal(id){
   if(id === 'vevo-preview-modal'){ const f = document.getElementById('vevo-preview-frame'); if(f) f.src = 'about:blank'; }   // az előnézeti token ne maradjon betöltve
 }
 if(typeof window!=='undefined') window.closeModal=closeModal;
-document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+// v2.56.7: az ablakon kívüli kattintás NEM zár be (félig kitöltött űrlap ne vesszen el) — csak a ✕ / Mégse / Mentés;
+// kivétel a csak megtekintő előnézet. Kívülre kattintásnál az ablak egy pillanatra megrezzen (jelzés).
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{
+  if(e.target!==m) return;
+  if(m.id==='vevo-preview-modal'){ closeModal(m.id); return; }
+  const box=m.querySelector('.modal'); if(!box || !box.animate) return;
+  box.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:220});
+}));
 // Verziószám megjelenítése
 document.getElementById('login-version').textContent = APP_VERSION;
 document.getElementById('app-version').textContent = APP_VERSION;

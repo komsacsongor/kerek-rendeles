@@ -8,7 +8,7 @@
 | Környezet | Verzió | Megjegyzés |
 |---|---|---|
 | **Prod (main)** | **v2.56.6** (2026-11-30 hotfix: admin ablak-bezárás) · v2.56.5 promóció 2026-10-22 | 2026-10-22 PROD PROMÓCIÓ (EF `156b847` + web `e8be0d7`); PROD SQL lefutott (4/4); main = staging |
-| **Staging** | **v2.56.6** | v2.53.95–136 gyártás flow + admin-vevő, v2.54.0 számla-operátor, v2.54.1 audit-javítások |
+| **Staging** | **v2.56.7** | v2.53.95–136 gyártás flow + admin-vevő, v2.54.0 számla-operátor, v2.54.1 audit-javítások |
 
 A korábbi push-blokk (2026-09-25) megoldódott: a v2.54.0 a bundle-ből felkerült (2026-09-26).
 
