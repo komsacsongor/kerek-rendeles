@@ -1,4 +1,4 @@
--- ============================================================
+-- ============================================================ (frissítve: 2026-11-30, PIN-átállás ellenőrzés)
 -- KEREK — STAGING ellenőrző lekérdezések (CSAK OLVASÓ — a workflow read-only tranzakcióban futtatja)
 -- A db-staging.yml workflow minden db/ változáskor lefuttatja; az eredmény a GitHub Actions logban.
 -- Személyes adatot (e-mail, telefon, hash) NEM listázunk — csak darabszámot / állapotot.
