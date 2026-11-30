@@ -36,9 +36,10 @@ function buildMonthSelectors() {
     const isSummary = id.includes('summary');
     const useMobile = window.innerWidth <= 640;
     const labels = useMobile ? MONTHS_SHORT : MONTHS;
-    el.innerHTML = labels.map((m,i) =>
-      `<button class="month-btn ${i===(isSummary?summaryMonth:selectedMonth)?'active':''}" onclick="${isSummary?'selectSummaryMonth':'selectMonth'}(${i})">${m}</button>`
-    ).join('');
+    const cur = isSummary ? summaryMonth : selectedMonth;
+    el.innerHTML = yearStepperHtml(selectedYear, 'vevoYearStep') + labels.map((m,i) =>
+      `<button class="month-btn ${i===cur?'active':''}" onclick="${isSummary?'selectSummaryMonth':'selectMonth'}(${i})">${m}</button>`
+    ).join('') + (!isSummary && cur === 11 ? `<button class="month-btn" style="border-color:var(--gold);color:var(--gold-dark,#B78029)" onclick="vevoNextJanuary()">${useMobile ? 'Jan' : 'Január'} ${selectedYear + 1} →</button>` : '');
   });
 }
 function selectMonth(m) {
@@ -51,6 +52,18 @@ function selectMonth(m) {
   updateHeroTotal();
   if (typeof KEREKAnalytics !== 'undefined') KEREKAnalytics.monthSwitch(selectedYear, m);
 }
+// v2.56.8: évváltás (eddig fixen az aktuális év — a következő év januárjára nem lehetett rendelni)
+function vevoYearStep(d) {
+  selectedYear += d;
+  if (typeof openDaysManual !== 'undefined') openDaysManual.clear();
+  if (typeof selectedCategoryByDay !== 'undefined') selectedCategoryByDay = {};
+  buildMonthSelectors();
+  renderOrderTable();
+  updateHeroTotal();
+  if (document.getElementById('summary-month-sel')?.offsetParent && typeof renderSummary === 'function') renderSummary();
+}
+function vevoNextJanuary() { selectedMonth = 0; vevoYearStep(1); }
+if (typeof window !== 'undefined') Object.assign(window, { vevoYearStep, vevoNextJanuary });
 function selectSummaryMonth(m) {
   summaryMonth = m;
   buildMonthSelectors();

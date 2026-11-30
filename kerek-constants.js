@@ -2,7 +2,7 @@
 // KEREK – Közös konstansok
 // Betöltési sorrend: kerek-constants.js → supabase.js → oldal JS
 // ============================================================
-const APP_VERSION = 'v2.56.6-sec (2026-11-30)';
+const APP_VERSION = 'v2.56.8-sec (2026-11-30)';
 
 // Helyi dátum YYYY-MM-DD formátumban (NEM toISOString, ami UTC → éjfél környékén téves nap)
 function localToday() {
@@ -238,6 +238,14 @@ function showVersionBadge() {
 }
 
 // ===== SC5: EGYSÉGES KULCS FÜGGVÉNYEK =====
+// v2.56.8: évléptető a hónap-sorok elé (admin, vevő) — ◀ 2026 ▶; fn(+1 / -1) a hívó oldal év-váltója
+function yearStepperHtml(year, fn){
+  const b = 'class="month-btn" style="padding:6px 10px"';
+  return `<span class="yr-step" style="display:inline-flex;align-items:center;gap:4px;margin-right:4px">`
+    + `<button ${b} onclick="${fn}(-1)" title="Előző év (${year-1})" aria-label="Előző év">◀</button>`
+    + `<b style="font-family:'Fraunces',serif;color:var(--teal-dark);min-width:44px;text-align:center;font-size:0.95rem">${year}</b>`
+    + `<button ${b} onclick="${fn}(1)" title="Következő év (${year+1})" aria-label="Következő év">▶</button></span>`;
+}
 // Hónap kulcs: "2026-4" (0-indexed hónap!)
 function mk(y,m){ return `${y}-${m}`; }
 // Rendelés kulcs: "anna-2026-4-15"

@@ -110,7 +110,7 @@ function renderReports(){
     }
   });
   const sel=document.getElementById('reports-month-sel');
-  sel.innerHTML=MONTHS.map((mo,i)=>`<button class="month-btn ${i===selMonth?'active':''}" onclick="selectMonth(${i})">${mo}</button>`).join('');
+  sel.innerHTML=yearStepperHtml(selYear,'adminYearStep')+MONTHS.map((mo,i)=>`<button class="month-btn ${i===selMonth?'active':''}" onclick="selectMonth(${i})">${mo}</button>`).join('');
   const y=selYear,m=selMonth;
   const mo=getMonthOrders(y,m);
   const rev=getRevenue(mo,y,m);

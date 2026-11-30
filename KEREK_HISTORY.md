@@ -52,6 +52,8 @@ A részletes commit-történet `git log` segítségével mindig elérhető. Itt 
 | **v2.56.5** | 2026-10-21 | Vevő belépő felület: PIN-átállási tájékoztató (határidő előtt: e-mail + üres PIN → beállítás; utána: ideiglenes PIN a pékségtől); határidő 2026-11-30 (`VEVO_PIN_DEADLINE` kliens + `LEGACY_EMAIL_UNTIL` vevo-auth EF) |
 | **PROD v2.56.5** ⭐ | 2026-10-22 | **PROD PROMÓCIÓ** v2.53.94 → v2.56.5: PROD SQL (1 fájl, 4/4) → EF-ek → web; gyártás flow, számla-operátor, C1 vevő PIN, közös AI-beállítás, egységes önköltség, beállítás-mentés EF-en át |
 | **v2.56.6** | 2026-11-30 | Admin: a `closeModal` a v2.53.112-ben véletlenül kikerült az `admin-ui.js`-ből → a termék / vevő / előnézet ablak ✕ és Mégse gombja nem működött, mentés után sem zárult (ReferenceError); visszaállítva (előnézetnél az iframe is ürül) |
+| **v2.56.7** | 2026-11-30 | Admin + receptúra: az ablakon kívüli kattintás nem zárja be az űrlapot (eddig elveszett a félig kitöltött adat); csak ✕ / Mégse / Mentés; kívülre kattintásra megrezzen. Kivétel: vevő-előnézet |
+| **v2.56.8** | 2026-11-30 | **Évléptető** (◀ év ▶) az admin minden hónap-sorában (közös `selYear`: dashboard, sütési lista, rendelések, kínálat, sütési tervezés, kimutatások, exportok) és a vevő rendelő / összesítő hónap-során; decemberben „Jan {következő év} →” gomb. Eddig az év fixen az aktuális volt — a 2027 januári kínálat / rendelés nem volt elérhető. Közös segéd: `yearStepperHtml` (kerek-constants) |
 
 A 25+ régi bug javítva (v2.36-v2.39 időszak) — részletek `git log --oneline`-ban.
 
