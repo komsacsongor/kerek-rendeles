@@ -432,8 +432,8 @@ Kiemelt: anti-spread DB (`kData.updateFields`), CSS központosítás (`kerek-sty
 
 ## 19. Aktuális állapot (2026-10-22)
 
-- **Prod (main)**: **v2.56.6** — 2026-10-22 PROD PROMÓCIÓ + 2026-11-30 hotfix (admin ablak-bezárás), main = staging.
-- **Staging**: v2.56.6. Részletek, teendők: `KEREK_ATADAS.md`.
+- **Prod (main)**: **v2.56.8** — 2026-10-22 PROD PROMÓCIÓ + 2026-11-30 hotfixek (ablak-bezárás, kívülre kattintás, évléptető), main = staging.
+- **Staging**: v2.56.8. Részletek, teendők: `KEREK_ATADAS.md`.
 
 ---
 
