@@ -317,6 +317,15 @@ async function renderAdminProdSummary(){
     <p style="font-size:0.68rem;color:var(--text-soft);margin-top:8px">Ugyanazokból a gyártási adatokból, mint a receptúra Sütési statisztikája — konzisztens. A sütő-KPI-ok a batch-tervezővel véglegesített sütésekből.</p>`;
 }
 if(typeof window!=='undefined') window.renderAdminProdSummary=renderAdminProdSummary;
+// ===== MODAL =====
+// v2.56.6: visszaállítva — a v2.53.112 véletlenül kitörölte, így a ✕ / Mégse nem működött (termék, vevő, előnézet),
+// és mentés után az ablak sem zárult be (a ReferenceError a renderelést is megszakította)
+function closeModal(id){
+  const m = document.getElementById(id); if(!m) return;
+  m.classList.remove('open');
+  if(id === 'vevo-preview-modal'){ const f = document.getElementById('vevo-preview-frame'); if(f) f.src = 'about:blank'; }   // az előnézeti token ne maradjon betöltve
+}
+if(typeof window!=='undefined') window.closeModal=closeModal;
 document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
 // Verziószám megjelenítése
 document.getElementById('login-version').textContent = APP_VERSION;
